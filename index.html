@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Love Passport 💌</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>💌</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Quicksand:wght@500;600;700&family=Caveat:wght@600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<div id="floaties"></div>
+
+<div class="topbar">
+  <div class="brand"><span class="plane">✈️</span> Love Airlines</div>
+</div>
+
+<div class="scene">
+
+  <!-- COVER -->
+  <div class="passport-cover" id="cover">
+    <div class="emblem">💗</div>
+    <h1>Passport of<br>Our Love</h1>
+    <div class="sub">World of Us</div>
+    <div class="tap">tap to open ✨</div>
+  </div>
+
+  <!-- OPEN BOOK -->
+  <div class="passport-book hidden" id="book">
+    <button class="close-book" id="closeBook" aria-label="Close passport">✕</button>
+
+    <div class="page page-left">
+      <div class="id-photo">💑</div>
+      <div class="kicker">Passport</div>
+      <h2 id="herName">My Love</h2>
+      <div class="id-field"><span>Traveling with</span><b id="hisName">Your Pilot</b></div>
+      <div class="id-field"><span>Type</span><b>Love, Unlimited</b></div>
+      <div class="id-field"><span>Authority</span><b>Republic of Us</b></div>
+      <div class="id-field"><span>Issued</span><b id="issuedDate">—</b></div>
+      <div class="id-field"><span>Expires</span><b>Never 💗</b></div>
+      <p class="oath">"Wherever you go, that's where I want to be."</p>
+    </div>
+
+    <div class="page page-right">
+      <div class="stamps-heading">Visa Stamps</div>
+      <div class="stamp-grid" id="stampGrid"></div>
+    </div>
+  </div>
+
+  <!-- BOARDING BANNER -->
+  <div class="boarding-banner hidden" id="boardingBanner">
+    <span class="icon">🎫</span>
+    <span id="bannerText">Boarding pass ready! Tap to view ✈️</span>
+  </div>
+
+</div>
+
+<footer class="credit">made with 💗 for the best trip that never needs a suitcase</footer>
+
+<!-- BOARDING PASS OVERLAY -->
+<div class="overlay hidden" id="boardingOverlay">
+  <div class="boarding-pass">
+    <button class="close-pass" id="closePass" aria-label="Close">✕</button>
+    <div class="bp-main">
+      <div class="bp-airline">
+        <span class="name">Love Airlines</span>
+        <span class="class">Together Class</span>
+      </div>
+      <div class="bp-route">
+        <span class="city" id="bpFrom">Home</span>
+        <span class="plane-divider"></span>
+        <span class="city" id="bpTo">—</span>
+      </div>
+      <div class="bp-grid">
+        <div><span>Passenger</span><b id="bpPassengerName">—</b></div>
+        <div><span>Destination</span><b><span id="bpFlag"></span> <span id="bpCountry">—</span></b></div>
+        <div><span>Gate</span><b id="bpGate">—</b></div>
+        <div><span>Activity</span><b id="bpActivity">—</b></div>
+        <div><span>Seat</span><b id="bpSeat">—</b></div>
+        <div><span>Icon</span><b id="bpIcon">—</b></div>
+      </div>
+      <p class="bp-note" id="bpTagline">—</p>
+    </div>
+    <div class="bp-stub">
+      <span class="icon" id="bpStubIcon">✈️</span>
+      <span class="seat">Boarding</span>
+      <span class="barcode">LOVE-PASSPORT-2026</span>
+    </div>
+  </div>
+</div>
+
+<!-- STAMP SLAM ANIMATION -->
+<div class="stamp-overlay hidden" id="stampOverlay">
+  <div class="slam">
+    <span class="flag" id="stampFlag">🇮🇹</span>
+    <span class="txt" id="stampCountryTxt">Italy</span>
+  </div>
+  <p class="caption" id="stampCaption">Memory unlocked! 💞</p>
+  <button id="closeStampOverlay">Yay! ✨</button>
+</div>
+
+<script type="module" src="js/app.js"></script>
+</body>
+</html>

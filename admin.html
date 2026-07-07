@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Love Passport — Admin ✈️</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Quicksand:wght@500;600;700&family=Caveat:wght@600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<div id="floaties"></div>
+
+<div class="topbar">
+  <div class="brand"><span class="plane">🛫</span> Mission Control</div>
+</div>
+
+<!-- PASSWORD GATE -->
+<div class="gate admin-card" id="gate">
+  <h2>Admin access 🔒</h2>
+  <p style="font-size:.85rem;opacity:.7;">Enter your passcode (set in js/firebase-config.js)</p>
+  <input type="password" id="passInput" placeholder="Passcode">
+  <div><button class="btn" id="unlockBtn">Unlock</button></div>
+  <p class="status-line" id="gateMsg"></p>
+</div>
+
+<!-- DASHBOARD -->
+<div class="admin-wrap hidden" id="dashboard">
+
+  <div class="admin-card">
+    <h2>Destinations</h2>
+    <div id="activityList"></div>
+    <button class="btn ghost" id="seedBtn" style="margin-top:8px;">🌍 Seed default destinations</button>
+    <p class="status-line" id="statusLine"></p>
+  </div>
+
+  <div class="admin-card">
+    <h2>Add a new destination</h2>
+    <form id="addForm">
+      <div class="form-grid">
+        <div><label>Country</label><input id="f_country" placeholder="Japan" required></div>
+        <div><label>Flag emoji</label><input id="f_flag" placeholder="🇯🇵"></div>
+        <div><label>Activity</label><input id="f_activity" placeholder="Ramen night" required></div>
+        <div><label>Icon emoji</label><input id="f_icon" placeholder="🍜"></div>
+        <div class="full"><label>Tagline</label><input id="f_tagline" placeholder="Slurping noodles under neon lights"></div>
+        <div><label>Gate</label><input id="f_gate" placeholder="F6"></div>
+        <div><label>Seat</label><input id="f_seat" placeholder="Together"></div>
+      </div>
+      <button class="btn" style="margin-top:14px;" type="submit">Add destination</button>
+    </form>
+  </div>
+
+  <div class="admin-card">
+    <h2>Passport details</h2>
+    <form id="metaForm">
+      <div class="form-grid">
+        <div><label>Her name</label><input id="m_her" placeholder="My Love"></div>
+        <div><label>Your name</label><input id="m_him" placeholder="Your Pilot"></div>
+        <div><label>Issued date</label><input id="m_issued" type="date"></div>
+      </div>
+      <button class="btn" style="margin-top:14px;" type="submit">Save details</button>
+    </form>
+  </div>
+
+  <div class="admin-card">
+    <h2>Danger zone</h2>
+    <button class="btn danger" id="resetBtn">Reset all stamps</button>
+  </div>
+
+</div>
+
+<script type="module" src="js/admin.js"></script>
+</body>
+</html>
