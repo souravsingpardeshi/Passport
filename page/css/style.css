@@ -1,0 +1,399 @@
+/* ===========================================================
+   LOVE PASSPORT — stylesheet
+   Palette: maroon passport leather, gold foil, cream paper,
+   blush pink + sky blue "airline" accents, deep plum ink.
+=========================================================== */
+
+:root{
+  --maroon: #7A2E38;
+  --maroon-dark: #55191F;
+  --gold: #D4AF7A;
+  --gold-light: #F1E2C2;
+  --cream: #FBF3E7;
+  --cream-dark: #F0E4D2;
+  --blush: #F2A6B3;
+  --blush-dark: #E07E90;
+  --sky: #8FB8DE;
+  --ink: #2B2440;
+  --stamp-red: #C1443B;
+  --stamp-green: #4C7A63;
+
+  --font-display: "Playfair Display", serif;
+  --font-body: "Quicksand", sans-serif;
+  --font-hand: "Caveat", cursive;
+
+  --radius: 18px;
+  --shadow-soft: 0 18px 40px rgba(43, 36, 64, 0.25);
+}
+
+*{ box-sizing: border-box; }
+
+html, body{
+  margin:0;
+  padding:0;
+  min-height:100vh;
+  font-family: var(--font-body);
+  color: var(--ink);
+  background: radial-gradient(circle at 20% 15%, #fdf0f3 0%, #f6e3e8 35%, #e9d3de 65%, #d9c2d6 100%);
+  overflow-x:hidden;
+}
+
+h1,h2,h3{ font-family: var(--font-display); margin:0; }
+
+button{
+  font-family: var(--font-body);
+  cursor:pointer;
+  border:none;
+  outline:none;
+}
+button:focus-visible, a:focus-visible, input:focus-visible{
+  outline: 3px solid var(--sky);
+  outline-offset: 2px;
+}
+
+/* ---------- floating decorative background ---------- */
+#floaties{
+  position:fixed; inset:0; pointer-events:none; z-index:0; overflow:hidden;
+}
+.floaty{
+  position:absolute;
+  opacity:.55;
+  animation: drift linear infinite;
+  filter: drop-shadow(0 4px 6px rgba(0,0,0,.08));
+}
+@keyframes drift{
+  0%{ transform: translateY(110vh) rotate(0deg); }
+  100%{ transform: translateY(-10vh) rotate(20deg); }
+}
+
+/* ---------- top bar ---------- */
+.topbar{
+  position:relative; z-index:2;
+  display:flex; align-items:center; justify-content:space-between;
+  padding: 18px 28px;
+  font-family: var(--font-display);
+  color: var(--maroon-dark);
+}
+.topbar .brand{ display:flex; align-items:center; gap:10px; font-size:1.25rem; font-weight:700; }
+.topbar .brand span.plane{ display:inline-block; transform: rotate(20deg); }
+
+/* ---------- scene / passport ---------- */
+.scene{
+  position:relative; z-index:1;
+  display:flex; flex-direction:column; align-items:center; justify-content:center;
+  min-height: 82vh;
+  padding: 20px 16px 60px;
+  perspective: 1800px;
+}
+
+.hidden{ display:none !important; }
+
+/* -- cover -- */
+.passport-cover{
+  width: min(360px, 86vw);
+  aspect-ratio: 3/4.3;
+  background:
+    radial-gradient(120% 90% at 50% 0%, rgba(255,255,255,.08), transparent 60%),
+    linear-gradient(155deg, var(--maroon) 0%, var(--maroon-dark) 100%);
+  border-radius: 14px;
+  box-shadow: var(--shadow-soft), inset 0 0 0 2px rgba(212,175,122,.55);
+  display:flex; flex-direction:column; align-items:center; justify-content:center;
+  gap:14px;
+  cursor:pointer;
+  color: var(--gold-light);
+  text-align:center;
+  padding: 30px;
+  transition: transform .45s cubic-bezier(.2,.9,.3,1.2), box-shadow .45s;
+  animation: floatCover 5s ease-in-out infinite;
+}
+.passport-cover:hover{ transform: translateY(-6px) scale(1.015); box-shadow: 0 26px 50px rgba(43,36,64,.32), inset 0 0 0 2px rgba(212,175,122,.8); }
+@keyframes floatCover{
+  0%,100%{ transform: translateY(0); }
+  50%{ transform: translateY(-8px); }
+}
+.passport-cover .emblem{
+  width:74px; height:74px; border:2px solid var(--gold);
+  border-radius:50%;
+  display:flex; align-items:center; justify-content:center;
+  font-size:2rem;
+}
+.passport-cover h1{ font-size:1.5rem; letter-spacing:.5px; line-height:1.25; }
+.passport-cover .sub{ font-family: var(--font-body); font-size:.8rem; letter-spacing: 3px; text-transform:uppercase; opacity:.85; }
+.passport-cover .tap{
+  margin-top: 10px; font-family: var(--font-hand); font-size:1.2rem; color: var(--blush);
+}
+
+/* -- open book -- */
+.passport-book{
+  width: min(760px, 94vw);
+  display:grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0;
+  background: var(--cream);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow-soft);
+  overflow:hidden;
+  position:relative;
+  animation: openBook .55s cubic-bezier(.2,.9,.3,1.1);
+}
+@keyframes openBook{
+  from{ opacity:0; transform: rotateY(-14deg) scale(.94); }
+  to{ opacity:1; transform: rotateY(0) scale(1); }
+}
+.passport-book::before{ /* center spine shadow */
+  content:""; position:absolute; top:0; bottom:0; left:50%; width:18px; margin-left:-9px;
+  background: linear-gradient(90deg, rgba(0,0,0,.10), transparent 40%, transparent 60%, rgba(0,0,0,.10));
+  pointer-events:none; z-index:3;
+}
+.page{ padding: 26px 24px; position:relative; }
+.page-left{ background: var(--cream); border-right: 1px dashed rgba(122,46,56,.25); }
+.page-right{ background: var(--cream-dark); }
+
+.close-book{
+  position:absolute; top:10px; right:10px; z-index:4;
+  background: rgba(122,46,56,.08); color: var(--maroon-dark);
+  width:32px; height:32px; border-radius:50%; font-size:1rem;
+}
+
+.id-photo{
+  width:84px; height:84px; border-radius:50%;
+  background: linear-gradient(140deg, var(--blush), var(--sky));
+  display:flex; align-items:center; justify-content:center;
+  font-size:2.1rem; margin: 0 auto 10px;
+  border: 3px solid var(--gold);
+}
+.page-left .kicker{ text-align:center; font-size:.68rem; letter-spacing:3px; text-transform:uppercase; color: var(--maroon-dark); opacity:.7; margin-bottom:2px;}
+.page-left h2{ text-align:center; font-size:1.35rem; color: var(--maroon-dark); margin-bottom: 14px;}
+
+.id-field{ display:flex; justify-content:space-between; font-size:.82rem; padding:7px 0; border-bottom:1px dotted rgba(122,46,56,.25); }
+.id-field b{ font-family: var(--font-display); font-weight:700; color: var(--maroon-dark); }
+
+.oath{
+  margin-top:16px; font-family: var(--font-hand); font-size:1.05rem; text-align:center; color:var(--maroon-dark); line-height:1.35;
+}
+
+.stamps-heading{
+  text-align:center; font-size:.68rem; letter-spacing:3px; text-transform:uppercase; color:var(--maroon-dark); opacity:.7; margin-bottom:12px;
+}
+.stamp-grid{
+  display:grid; grid-template-columns: repeat(2, 1fr); gap: 12px;
+}
+.stamp-slot{
+  aspect-ratio: 1/1; border-radius: 12px;
+  border: 2px dashed rgba(122,46,56,.25);
+  display:flex; align-items:center; justify-content:center;
+  position:relative; overflow:hidden;
+  background: rgba(255,255,255,.35);
+}
+.stamp-slot.locked{ color: rgba(43,36,64,.3); font-size:1.6rem; }
+.stamp-slot.locked::after{ content:"?"; font-family: var(--font-display); font-size:1.8rem; }
+
+.stamp-slot.filled{ border-style: solid; border-color: rgba(122,46,56,.15); background: rgba(255,255,255,.6); }
+.stamp-mark{
+  display:flex; flex-direction:column; align-items:center; justify-content:center; gap:2px;
+  color: var(--stamp-red);
+  transform: rotate(-8deg);
+  text-align:center;
+  animation: stampIn .5s cubic-bezier(.3,1.6,.4,1) both;
+}
+.stamp-mark .ring{
+  width:70%; aspect-ratio:1/1; border-radius:50%;
+  border: 3px solid currentColor;
+  display:flex; flex-direction:column; align-items:center; justify-content:center;
+  font-family: var(--font-hand); line-height:1;
+  box-shadow: 0 0 0 3px rgba(255,255,255,0) inset;
+}
+.stamp-mark .flag{ font-size:1.4rem; }
+.stamp-mark .name{ font-size: .8rem; text-transform:uppercase; letter-spacing:1px; margin-top:2px;}
+.stamp-mark .date{ font-family: var(--font-body); font-size:.55rem; opacity:.85; margin-top:1px; }
+@keyframes stampIn{
+  0%{ transform: scale(2.4) rotate(-8deg); opacity:0; }
+  60%{ transform: scale(.92) rotate(-8deg); opacity:1; }
+  100%{ transform: scale(1) rotate(-8deg); opacity:1; }
+}
+
+/* ---------- boarding pass banner ---------- */
+.boarding-banner{
+  width: min(760px, 94vw);
+  margin-top: 22px;
+  display:flex; align-items:center; gap:12px;
+  background: linear-gradient(90deg, var(--blush), var(--sky));
+  color: #fff;
+  padding: 12px 18px;
+  border-radius: 999px;
+  box-shadow: var(--shadow-soft);
+  cursor:pointer;
+  animation: pulseGlow 2.2s ease-in-out infinite;
+  font-weight:600;
+}
+@keyframes pulseGlow{
+  0%,100%{ box-shadow: 0 10px 24px rgba(224,126,144,.35); }
+  50%{ box-shadow: 0 14px 34px rgba(143,184,222,.5); }
+}
+.boarding-banner .icon{ font-size:1.4rem; }
+
+/* ---------- boarding pass overlay ---------- */
+.overlay{
+  position:fixed; inset:0; z-index:30;
+  background: rgba(43,36,64,.55);
+  backdrop-filter: blur(3px);
+  display:flex; align-items:center; justify-content:center;
+  padding: 20px;
+  animation: fadeIn .3s ease;
+}
+@keyframes fadeIn{ from{opacity:0;} to{opacity:1;} }
+
+.boarding-pass{
+  width: min(560px, 100%);
+  background: var(--cream);
+  border-radius: 20px;
+  overflow:hidden;
+  box-shadow: 0 30px 60px rgba(0,0,0,.4);
+  display:grid; grid-template-columns: 1fr 130px;
+  animation: passIn .5s cubic-bezier(.2,.9,.3,1.1);
+  position:relative;
+}
+@keyframes passIn{
+  from{ opacity:0; transform: translateY(30px) scale(.95); }
+  to{ opacity:1; transform: translateY(0) scale(1); }
+}
+.bp-main{ padding: 22px 22px 18px; }
+.bp-airline{ display:flex; align-items:center; justify-content:space-between; margin-bottom:14px; }
+.bp-airline .name{ font-family: var(--font-display); font-weight:700; color: var(--maroon-dark); font-size:1.05rem; }
+.bp-airline .class{ font-size:.65rem; letter-spacing:2px; text-transform:uppercase; background: var(--gold-light); color: var(--maroon-dark); padding:4px 8px; border-radius:6px; }
+
+.bp-route{ display:flex; align-items:center; gap:10px; margin: 10px 0 16px; }
+.bp-route .city{ font-family: var(--font-display); font-size:1.5rem; color: var(--ink); }
+.bp-route .plane-divider{ flex:1; height:2px; background: repeating-linear-gradient(90deg, var(--maroon) 0 8px, transparent 8px 14px); position:relative; }
+.bp-route .plane-divider::after{ content:"✈"; position:absolute; right:-2px; top:-11px; color:var(--maroon); }
+
+.bp-grid{ display:grid; grid-template-columns: repeat(3,1fr); gap: 10px 6px; margin-top: 10px;}
+.bp-grid div{ font-size:.7rem; }
+.bp-grid b{ display:block; font-family: var(--font-display); font-size:.85rem; color: var(--maroon-dark); }
+.bp-grid span{ text-transform:uppercase; letter-spacing:1px; opacity:.6; font-size:.62rem; }
+
+.bp-note{ margin-top:14px; font-family: var(--font-hand); font-size:1.05rem; color: var(--maroon-dark); }
+
+.bp-stub{
+  background: var(--maroon);
+  color: var(--gold-light);
+  display:flex; flex-direction:column; align-items:center; justify-content:center;
+  gap:10px; padding: 16px 8px;
+  position:relative;
+}
+.bp-stub::before{
+  content:""; position:absolute; left:-10px; top:50%; width:20px; height:20px; border-radius:50%;
+  background: rgba(43,36,64,.55); transform: translateY(-50%);
+}
+.bp-stub .barcode{
+  writing-mode: vertical-rl; font-family: monospace; letter-spacing:2px; font-size:.85rem; opacity:.8;
+}
+.bp-stub .icon{ font-size:1.8rem; }
+.bp-stub .seat{ font-family: var(--font-display); font-size:1.1rem; }
+
+.close-pass{
+  position:absolute; top:10px; right:10px;
+  background: rgba(0,0,0,.15); color:#fff; width:30px; height:30px; border-radius:50%;
+}
+
+/* ---------- big stamp slam animation ---------- */
+.stamp-overlay{
+  position:fixed; inset:0; z-index:40;
+  background: rgba(43,36,64,.65);
+  display:flex; flex-direction:column; align-items:center; justify-content:center; gap:18px;
+  color:#fff; text-align:center; padding:20px;
+}
+.slam{
+  width: 190px; height:190px; border-radius:50%;
+  border: 6px solid var(--stamp-red);
+  color: var(--stamp-red);
+  background: rgba(255,255,255,.9);
+  display:flex; flex-direction:column; align-items:center; justify-content:center;
+  font-family: var(--font-hand);
+  animation: slamIn .55s cubic-bezier(.3,1.8,.4,1) both;
+  box-shadow: 0 0 0 8px rgba(255,255,255,.15);
+}
+@keyframes slamIn{
+  0%{ transform: scale(3.5) rotate(-18deg); opacity:0; }
+  55%{ transform: scale(.9) rotate(-8deg); opacity:1; }
+  75%{ transform: scale(1.05) rotate(-10deg); }
+  100%{ transform: scale(1) rotate(-8deg); }
+}
+.slam .flag{ font-size:2.6rem; }
+.slam .txt{ font-size:1.6rem; line-height:1; margin-top:4px; }
+.stamp-overlay .caption{ font-family: var(--font-hand); font-size:1.4rem; }
+.stamp-overlay button{
+  background: var(--blush); color:#fff; padding:10px 22px; border-radius:999px; font-weight:700;
+}
+
+/* ---------- misc ---------- */
+.locked-msg{
+  width: min(760px, 94vw); text-align:center; margin-top: 40px; color: var(--maroon-dark); font-family: var(--font-hand); font-size:1.3rem;
+}
+
+footer.credit{
+  text-align:center; font-size:.7rem; color: var(--maroon-dark); opacity:.5; padding: 10px 0 26px;
+}
+
+/* =========== ADMIN =========== */
+.admin-wrap{
+  max-width: 880px; margin: 0 auto; padding: 30px 18px 80px; position:relative; z-index:1;
+}
+.admin-card{
+  background: rgba(255,255,255,.75);
+  border-radius: var(--radius);
+  padding: 22px; margin-bottom:22px;
+  box-shadow: 0 10px 30px rgba(43,36,64,.12);
+}
+.admin-card h2{ color: var(--maroon-dark); font-size:1.15rem; margin-bottom:14px; }
+.gate{
+  max-width:360px; margin: 12vh auto; text-align:center;
+}
+.gate input{
+  width:100%; padding:12px 14px; border-radius:10px; border:1px solid rgba(122,46,56,.3); font-size:1rem; margin:12px 0;
+  font-family: var(--font-body);
+}
+.gate button, .btn{
+  background: var(--maroon); color:#fff; padding:10px 18px; border-radius:10px; font-weight:600; font-size:.9rem;
+  transition: transform .15s, background .2s;
+}
+.gate button:hover, .btn:hover{ background: var(--maroon-dark); transform: translateY(-1px); }
+.btn.secondary{ background: var(--sky); }
+.btn.secondary:hover{ background:#6f9fcb; }
+.btn.ghost{ background: transparent; color: var(--maroon-dark); border:1px solid rgba(122,46,56,.3); }
+.btn.ghost:hover{ background: rgba(122,46,56,.08); }
+.btn.danger{ background: var(--stamp-red); }
+.btn.danger:hover{ background:#9c332c; }
+.btn:disabled{ opacity:.45; cursor:not-allowed; transform:none; }
+
+.activity-row{
+  display:flex; align-items:center; gap:12px; padding:12px; border-radius:12px;
+  background: rgba(255,255,255,.6); margin-bottom:10px; flex-wrap:wrap;
+}
+.activity-row .flag{ font-size:1.6rem; }
+.activity-row .info{ flex:1; min-width:180px; }
+.activity-row .info b{ display:block; font-family: var(--font-display); color: var(--maroon-dark); }
+.activity-row .info span{ font-size:.75rem; opacity:.65; }
+.badge{ font-size:.65rem; padding:3px 9px; border-radius:999px; text-transform:uppercase; letter-spacing:1px; font-weight:700; }
+.badge.idle{ background:#eee; color:#888; }
+.badge.boarding{ background: var(--sky); color:#fff; }
+.badge.visited{ background: var(--stamp-green); color:#fff; }
+
+.form-grid{ display:grid; grid-template-columns: 1fr 1fr; gap:10px; }
+.form-grid label{ font-size:.72rem; text-transform:uppercase; letter-spacing:1px; opacity:.65; display:block; margin-bottom:4px; }
+.form-grid input{
+  width:100%; padding:9px 10px; border-radius:8px; border:1px solid rgba(122,46,56,.25); font-family: var(--font-body);
+}
+.form-grid .full{ grid-column: 1/-1; }
+
+.status-line{ font-size:.85rem; margin-top:10px; color: var(--maroon-dark); min-height:1.2em; }
+
+@media (max-width: 640px){
+  .passport-book{ grid-template-columns: 1fr; }
+  .passport-book::before{ display:none; }
+  .page-left{ border-right:none; border-bottom:1px dashed rgba(122,46,56,.25); }
+  .boarding-pass{ grid-template-columns: 1fr; }
+  .bp-stub{ flex-direction:row; }
+  .bp-stub .barcode{ writing-mode: horizontal-tb; }
+  .form-grid{ grid-template-columns: 1fr; }
+}
